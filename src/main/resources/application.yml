@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: hibernate-campus
+  profiles:
+    default: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/campus}
+    username: ${DB_USER:campus}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 32
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+      fail-on-numbers-for-enums: true
+      fail-on-trailing-tokens: true
+      fail-on-unknown-properties: true
+    parser:
+      strict-duplicate-detection: true
